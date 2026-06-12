@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="人工智能导论 360 道课程习题本地检索工具">
+  <title>人工智能导论 · 题库检索</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas class="fluid-canvas" id="fluid-canvas" aria-hidden="true"></canvas>
+  <div class="acid-noise" aria-hidden="true"></div>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-meta">
+        <p class="eyebrow">ARTIFICIAL INTELLIGENCE · QUESTION BANK</p>
+        <p class="edition">JQK / 2026 / 6 / 12</p>
+      </div>
+      <h1>人工智能导论<br><span>题库检索</span></h1>
+      <p class="intro">输入关键词，快速定位 360 道习题中的题干、选项与答案。</p>
+
+      <div class="search-panel" role="search">
+        <label class="search-box" for="search-input">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.65a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg>
+          <input id="search-input" type="search" aria-label="搜索题库" placeholder="例如：神经网络、DeepSeek、风险防范" autocomplete="off" autofocus>
+          <kbd>Esc</kbd>
+        </label>
+        <button class="clear-button" id="clear-button" type="button">清空</button>
+      </div>
+
+      <div class="quick-links" aria-label="快捷关键词">
+        <span>快捷检索</span>
+        <button type="button" data-query="神经网络">神经网络</button>
+        <button type="button" data-query="机器学习">机器学习</button>
+        <button type="button" data-query="大模型">大模型</button>
+        <button type="button" data-query="智能体">智能体</button>
+        <button type="button" data-query="风险">风险</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <section class="toolbar" aria-label="检索结果控制">
+      <div>
+        <p class="result-label">检索结果</p>
+        <p class="result-count" id="result-count">请输入关键词开始检索</p>
+      </div>
+      <div class="filters" id="filters" aria-label="题型筛选">
+        <button class="active" type="button" data-type="全部">全部 <span id="count-all">360</span></button>
+        <button type="button" data-type="单选题">单选 <span id="count-single">0</span></button>
+        <button type="button" data-type="多选题">多选 <span id="count-multiple">0</span></button>
+        <button type="button" data-type="判断题">判断 <span id="count-judgment">0</span></button>
+      </div>
+    </section>
+
+    <section class="results" id="results" aria-live="polite"></section>
+  </main>
+
+  <template id="empty-template">
+    <div class="empty-state">
+      <div class="empty-mark">AI</div>
+      <h2>检索你的题库</h2>
+      <p>支持搜索题干、所有选项、答案字母和正确答案内容；多个关键词用空格隔开。</p>
+    </div>
+  </template>
+
+  <script src="questions.js"></script>
+  <script src="fluid.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
